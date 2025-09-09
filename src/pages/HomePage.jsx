@@ -1,0 +1,370 @@
+import { SiteHeader } from "../components/site-header"
+import { SiteFooter } from "../components/site-footer"
+import { Button } from "../components/ui/button"
+import { Card, CardContent } from "../components/ui/card"
+import { ArrowRight, Heart, Users, ShoppingBag, Star } from "lucide-react"
+import { Link } from "react-router-dom"
+
+export default function HomePage() {
+  const categorias = [
+    { nome: "Artesanato", icone: "🎨" },
+    { nome: "Moda", icone: "👗" },
+    { nome: "Beleza", icone: "💄" },
+    { nome: "Gastronomia", icone: "🍰" },
+    { nome: "Decoração", icone: "🏠" },
+    { nome: "Serviços", icone: "⚡" },
+  ]
+
+  const produtosDestaque = [
+    {
+      id: 1,
+      nome: "Bolsa Artesanal",
+      preco: 129.9,
+      imagem: "/placeholder.svg?height=300&width=300",
+      vendedora: "Ana Silva",
+    },
+    {
+      id: 2,
+      nome: "Colar Exclusivo",
+      preco: 89.9,
+      imagem: "/placeholder.svg?height=300&width=300",
+      vendedora: "Maria Santos",
+    },
+    {
+      id: 3,
+      nome: "Vaso Decorativo",
+      preco: 159.9,
+      imagem: "/placeholder.svg?height=300&width=300",
+      vendedora: "Carla Oliveira",
+    },
+    {
+      id: 4,
+      nome: "Sabonete Natural",
+      preco: 25.9,
+      imagem: "/placeholder.svg?height=300&width=300",
+      vendedora: "Juliana Costa",
+    },
+  ]
+
+  const depoimentos = [
+    {
+      nome: "Ana Silva",
+      texto: "A EmpowerUp transformou meu pequeno negócio. Consegui triplicar minhas vendas!",
+      avaliacao: 5,
+    },
+    {
+      nome: "Maria Santos",
+      texto: "Encontrei uma comunidade incrível de mulheres que me apoiam e inspiram.",
+      avaliacao: 5,
+    },
+    {
+      nome: "Carla Oliveira",
+      texto: "Plataforma perfeita para divulgar meus produtos artesanais.",
+      avaliacao: 4,
+    },
+  ]
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="py-8 md:py-16 bg-cream">
+          <div className="container px-4 md:px-6">
+            <div className="grid gap-6 lg:grid-cols-2 lg:gap-12 items-center">
+              <div className="space-y-4">
+                <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl md:text-6xl">
+                  Empodere seu Negócio, Conecte-se com Clientes
+                </h1>
+                <p className="max-w-[600px] text-gray-700 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+                  A plataforma exclusiva para mulheres empreendedoras. Venda seus produtos, ofereça serviços e faça
+                  parte de uma comunidade que cresce junto com você.
+                </p>
+                <div className="flex flex-col gap-2 min-[400px]:flex-row">
+                  <Button asChild size="lg" className="bg-coral hover:bg-coral/90">
+                    <Link to="/cadastro">Comece Gratuitamente</Link>
+                  </Button>
+                  <Button asChild variant="outline" size="lg" className="hover:text-white">
+                    <Link to="/marketplace">Explorar Marketplace</Link>
+                  </Button>
+                </div>
+              </div>
+              <div className="flex items-center justify-center">
+                <div className="relative w-full max-w-[500px] aspect-square">
+                  <img
+                    src="/logo-sem-fundo.png?height=500&width=500"
+                    alt="Mulheres empreendedoras"
+                    className="rounded-lg object-cover w-full h-full"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Categorias */}
+        <section className="py-12 md:py-24 bg-white">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center space-y-4 text-center">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Explore por Categoria</h2>
+              <p className="max-w-[700px] text-gray-700 md:text-xl/relaxed">
+                Descubra produtos e serviços únicos criados por mulheres empreendedoras talentosas
+              </p>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 mt-12">
+              {categorias.map((categoria) => (
+                <Card key={categoria.nome} className="overflow-hidden hover:shadow-md transition-shadow cursor-pointer">
+                  <Link to={`/marketplace?categoria=${categoria.nome.toLowerCase()}`}>
+                    <CardContent className="p-6 text-center">
+                      <div className="text-4xl mb-2">{categoria.icone}</div>
+                      <h3 className="font-medium">{categoria.nome}</h3>
+                    </CardContent>
+                  </Link>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Produtos em Destaque */}
+        <section className="py-12 md:py-24 bg-cream">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center space-y-4 text-center mb-12">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Produtos em Destaque</h2>
+              <p className="max-w-[700px] text-gray-700 md:text-xl/relaxed">
+                Conheça alguns dos produtos mais populares da nossa plataforma
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+              {produtosDestaque.map((produto) => (
+                <Card key={produto.id} className="overflow-hidden hover:shadow-md transition-shadow">
+                  <div className="relative">
+                    <img
+                      src={produto.imagem || "/placeholder.svg"}
+                      alt={produto.nome}
+                      className="object-cover w-full aspect-square"
+                    />
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="absolute top-2 right-2 h-8 w-8 rounded-full bg-white/80 hover:bg-white"
+                    >
+                      <Heart className="h-4 w-4" />
+                    </Button>
+                  </div>
+                  <CardContent className="p-4">
+                    <h3 className="font-semibold text-lg mb-1">{produto.nome}</h3>
+                    <p className="text-sm text-gray-700 mb-2">por {produto.vendedora}</p>
+                    <div className="flex justify-between items-center">
+                      <span className="font-bold text-coral">R$ {produto.preco.toFixed(2)}</span>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="text-olive hover:text-olive/80 hover:bg-olive/10"
+                        asChild
+                      >
+                        <Link to={`/marketplace/produto/${produto.id}`}>
+                          Ver detalhes <ArrowRight className="ml-1 h-4 w-4" />
+                        </Link>
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+            <div className="flex justify-center mt-8">
+              <Button asChild className="bg-olive hover:bg-olive/90">
+                <Link to="/marketplace">Ver Todos os Produtos</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+
+        {/* Por que escolher */}
+        <section className="py-12 md:py-24 bg-white">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center space-y-4 text-center mb-12">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                Por que escolher a EmpowerUp?
+              </h2>
+              <p className="max-w-[700px] text-gray-700 md:text-xl/relaxed">
+                Uma plataforma feita por mulheres, para mulheres empreendedoras
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <Card className="text-center">
+                <CardContent className="p-6 space-y-4">
+                  <div className="bg-coral/10 p-3 rounded-full w-12 h-12 flex items-center justify-center mx-auto">
+                    <Heart className="text-coral h-6 w-6" />
+                  </div>
+                  <h3 className="text-xl font-bold">Comunidade Exclusiva</h3>
+                  <p className="text-gray-700">
+                    Faça parte de uma rede de mulheres empreendedoras que se apoiam mutuamente
+                  </p>
+                </CardContent>
+              </Card>
+              <Card className="text-center">
+                <CardContent className="p-6 space-y-4">
+                  <div className="bg-olive/10 p-3 rounded-full w-12 h-12 flex items-center justify-center mx-auto">
+                    <Users className="text-olive h-6 w-6" />
+                  </div>
+                  <h3 className="text-xl font-bold">Visibilidade Ampliada</h3>
+                  <p className="text-gray-700">
+                    Alcance mais clientes e aumente suas vendas com nossa plataforma otimizada
+                  </p>
+                </CardContent>
+              </Card>
+              <Card className="text-center">
+                <CardContent className="p-6 space-y-4">
+                  <div className="bg-sage/10 p-3 rounded-full w-12 h-12 flex items-center justify-center mx-auto">
+                    <ShoppingBag className="text-sage h-6 w-6" />
+                  </div>
+                  <h3 className="text-xl font-bold">Ferramentas Completas</h3>
+                  <p className="text-gray-700">Gerencie produtos, pedidos e comunicações em um só lugar</p>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Planos de Assinatura */}
+        <section className="py-12 md:py-24 bg-white">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center space-y-4 text-center mb-12">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                Escolha seu Plano
+              </h2>
+              <p className="max-w-[700px] text-gray-700 md:text-xl/relaxed">
+                Tenha acesso a conteúdos exclusivos, visibilidade no marketplace e mentorias para acelerar seu negócio
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {/* Plano Gratuito */}
+              <Card className="text-center hover:border-2 hover:border-coral transition h-full flex flex-col justify-between">
+                <CardContent className="p-6 flex flex-col items-center justify-between h-full space-y-6">
+                  <div>
+                    <h3 className="text-2xl font-bold">Gratuito</h3>
+                    <p className="text-3xl font-extrabold text-coral">R$0/mês</p>
+                    <ul className="text-gray-700 space-y-2 text-left list-disc list-inside mt-4">
+                      <li>Conteúdos introdutórios</li>
+                      <li>Lives abertas</li>
+                      <li>Visibilidade inicial</li>
+                    </ul>
+                  </div>
+                  <Button
+                    asChild
+                    className="bg-coral hover:bg-coral-light active:scale-95 transition w-full mt-4"
+                  >
+                    <Link to="/notfound">Começar Gratuitamente</Link>
+                  </Button>
+                </CardContent>
+              </Card>
+              {/* Plano Essencial */}
+              <Card className="text-center hover:border-2 hover:border-coral transition h-full flex flex-col justify-between">
+                <CardContent className="p-6 flex flex-col items-center justify-between h-full space-y-6">
+                  <div>
+                    <h3 className="text-2xl font-bold">Essencial</h3>
+                    <p className="text-3xl font-extrabold text-coral">R$30/mês</p>
+                    <ul className="text-gray-700 space-y-2 text-left list-disc list-inside mt-4">
+                      <li>Conteúdos exclusivos</li>
+                      <li>Workshops ao vivo e gravados</li>
+                      <li>Publicação de anúncios</li>
+                    </ul>
+                  </div>
+                  <Button
+                    asChild
+                    className="bg-coral hover:bg-coral-light active:scale-95 transition w-full mt-4"
+                  >
+                    <Link to="/notfound">Assinar Essencial</Link>
+                  </Button>
+                </CardContent>
+              </Card>
+              {/* Plano Premium */}
+              <Card className="text-center hover:border-2 hover:border-coral transition h-full flex flex-col justify-between">
+                <CardContent className="p-6 flex flex-col items-center justify-between h-full space-y-6">
+                  <div>
+                    <h3 className="text-2xl font-bold">Premium</h3>
+                    <p className="text-3xl font-extrabold text-coral">R$50/mês</p>
+                    <ul className="text-gray-700 space-y-2 text-left list-disc list-inside mt-4">
+                      <li>Todos os benefícios anteriores</li>
+                      <li>Mentorias coletivas</li>
+                      <li>Maior visibilidade nos anúncios</li>
+                      <li>Acesso prioritário a eventos</li>
+                      <li>Certificados de participação</li>
+                    </ul>
+                  </div>
+                  <Button
+                    asChild
+                    className="bg-coral hover:bg-coral-light active:scale-95 transition w-full mt-4"
+                  >
+                    <Link to="/notfound">Assinar Premium</Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        {/* Depoimentos */}
+        <section className="py-12 md:py-24 bg-cream">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center space-y-4 text-center mb-12">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">
+                O que nossas empreendedoras dizem
+              </h2>
+              <p className="max-w-[700px] text-gray-700 md:text-xl/relaxed">
+                Histórias reais de sucesso na nossa plataforma
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {depoimentos.map((depoimento, index) => (
+                <Card key={index}>
+                  <CardContent className="p-6 space-y-4">
+                    <div className="flex">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`h-4 w-4 ${
+                            i < depoimento.avaliacao ? "text-yellow-400 fill-yellow-400" : "text-gray-300"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                    <p className="text-gray-700 italic">"{depoimento.texto}"</p>
+                    <div className="flex items-center space-x-2">
+                      <div className="w-10 h-10 rounded-full bg-coral/20 flex items-center justify-center">
+                        <span className="font-semibold text-coral">{depoimento.nome.charAt(0)}</span>
+                      </div>
+                      <span className="font-medium">{depoimento.nome}</span>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Final */}
+        <section className="py-12 md:py-24 bg-gradient-to-r from-coral to-coral-light text-white">
+          <div className="container px-4 md:px-6">
+            <div className="flex flex-col items-center space-y-4 text-center">
+              <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Pronta para começar?</h2>
+              <p className="max-w-[700px] md:text-xl/relaxed">
+                Junte-se a milhares de mulheres empreendedoras que já estão crescendo com a EmpowerUp
+              </p>
+              <div className="flex flex-col gap-2 min-[400px]:flex-row">
+                <Button asChild size="lg" className="bg-white text-coral hover:bg-white/90">
+                  <Link to="/cadastro">Cadastre-se Gratuitamente</Link>
+                </Button>
+                <Button asChild variant="outline" size="lg" className="border-white hover:bg-white/10 hover:text-white">
+                  <Link to="/sobre">Saiba Mais</Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+    </div>
+  )
+}
